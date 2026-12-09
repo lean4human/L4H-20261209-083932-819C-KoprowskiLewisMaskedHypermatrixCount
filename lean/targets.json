@@ -24,6 +24,30 @@
           "value": "定理 4.1 说明，去除公共因子后的计数是一个系数为非负整数的多项式，它在 q = 1 时的值等于超车摆放数。乘积公式对每一组满足条件的两层零区确定了整个多项式。"
         }
       },
+      "review": {
+        "boundary_cases": "For k=1 the determinant is the two-column determinant. The allowed masks are (lam₁,mu₁)=(0,0) and (1,0), for which direct independent-column counts give the registered values. Characteristic two preserves the nonzero determinant condition.",
+        "correspondence": {
+          "conclusion": "The natural cardinal of the masked nondegenerate tensor subtype equals the exact product of the common prefactor and both families of q-integers.",
+          "correspondence": "The change from one-based column j to zero-based c=j−1 gives front length k+1−c−lam and back length k−c−mu. The coefficient determinant is evaluated on all and only the entries of the same pair of matrices.",
+          "definitions": "Definitions 2.1, 2.6, 2.9 and 2.11 determine the ordered faces, decreasing layer heights, bottom zeros and layer containment. Nondegeneracy means Cayley's second hyperdeterminant is nonzero.",
+          "hypotheses": "The arbitrary finite field, positive size and both antitone masks are universal. Definition 2.16 gives the two columnwise staircase bounds obtained by setting (k₁,k₂)=(1,k−1).",
+          "reviewer": "site-review-9Ea-KrS8wPN3YkVtl_YXDidkOCZ9RJQUGgAGco8TTQc",
+          "scope": "This is the full Conjecture 3.1 and its equivalent weighted-factorization restatement. The intrinsic description of hyperrook placements in §5.3 has a separate proposition and publication record.",
+          "source_statement": "Conjecture 3.1 on p. 9 of arXiv:2602.22129v1 asserts the exact product for two-layer plane partitions inside the staircase. The introduction on p. 2 and §5.1 on p. 28 restate the same general count."
+        },
+        "dependencies": "The frozen target uses Mathlib matrices, determinants, integral multivariate polynomials and natural cardinalities. The coefficient map is the boundary-format tensor-complex differential of Proposition 9.1. The pinned upstream result proves the closure-rank equivalence as well as the complete masked count.",
+        "domains": "Lean quantifies over finite fields in universe u. The size k is a positive natural number and the mask heights and the counted cardinalities are natural numbers. The two matrices have k+1 rows and k columns.",
+        "evidence": {
+          "audit_sha256": "3a8676c0395ef3eb96b69db110950da695c3bc6e6586f1946483f6799ee566f0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d2004cac432cbd3bf98b28cb51b321bf7005de44b881a9e5a307c6110eb3a05"
+        },
+        "nonvacuity": "The pair E of shifted identity slices respects the full staircase and every contained mask. Its pencil has a full-size triangular minor for each coefficient pair with at least one nonzero.",
+        "preparer": "site-publication-61dc0facf6a7a03e0b149b5e58a62cf97cee7a0a",
+        "reviewer": "site-review-9Ea-KrS8wPN3YkVtl_YXDidkOCZ9RJQUGgAGco8TTQc",
+        "source_sha256": "0ed07363a453b77f8d8e59f0107ad62f70ba83ce520ea70b75b19371d2e4b48c",
+        "target_digest": "cf93995de55e0d4f2dad00f7bb28d960351169c101fdb7563a89ed6e1257d2a5"
+      },
       "source": {
         "authors": [
           "Brandon Koprowski",
@@ -35,7 +59,7 @@
         "revision": "61dc0facf6a7a03e0b149b5e58a62cf97cee7a0a",
         "sha256": "0ed07363a453b77f8d8e59f0107ad62f70ba83ce520ea70b75b19371d2e4b48c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cf93995de55e0d4f2dad00f7bb28d960351169c101fdb7563a89ed6e1257d2a5"
     }
   }
