@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The smallest included field order is two and k=1 gives a pair of two-entry column vectors. Both satisfy the registered domain.",
+      "clause": "finite-field-and-faces",
+      "conclusion": "The cardinality asserted in Conjecture 3.1 is of these actual arrays with their two faces fixed in order, subject to the mask and determinant filters.",
+      "definitions": "Faces F k is the ordered product of two matrices with row type Fin (k+1) and column type Fin k, as in Definition 2.1.",
+      "dependencies": "Mathlib supplies the finite field interface, the finite row and column indices, matrices, and the cardinality of the subtype of face pairs.",
+      "hypotheses": "The source's formats have k≥1. The Field and Fintype instances describe an arbitrary finite field, including every prime-power order.",
+      "nonvacuity": "For every positive k, the standard pair of adjacent shifted coordinate matrices E in Definition 2.16 gives a nondegenerate object over each finite field.",
+      "quantifiers": "The target is universal in the finite field F and the natural size k subject to 1 ≤ k. The field cardinal q varies with F.",
+      "scope_and_credit": "Definition 2.1 and Conjecture 3.1 in the jointly authored February 2026 preprint specify this boundary format and its counting domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the final column the front height is at most one and the back height is zero. For k=1 this is the whole mask condition.",
+      "clause": "plane-partition-and-staircase",
+      "conclusion": "These binders select exactly the plane partitions P contained in Δ_{1,k−1}, the scope of the product identity in Conjecture 3.1.",
+      "definitions": "Natural outputs and antitonicity encode the two partitions. Pointwise mu≤lam encodes layer containment from Definition 2.11.",
+      "dependencies": "Definitions 2.6, 2.11 and 2.16 fix the partition ordering and staircases. The Fin bound c<k makes k−c positive, justifying the back layer's strict inequality.",
+      "hypotheses": "Definition 2.16 gives heights k+1−j and k−j for the two layers with source column j. With c=j−1 the bounds are lam≤k−c and mu<k−c.",
+      "nonvacuity": "The zero masks and the full staircase masks both satisfy the binders for every k≥1. Each admissible mask is contained in the staircase supported away from E.",
+      "quantifiers": "The proposition ranges over all pairs of masks on Fin k. Each inequality in the source is required at every column.",
+      "scope_and_credit": "The two-layer hypothesis is Koprowski and Lewis's Conjecture 3.1. Their §3.1 handles the family with empty back layer, and §3.2 handles the full staircase.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero height imposes no zero entries because all r.val≤k. A height of one forces exactly the bottom row entry in that column to vanish.",
+      "clause": "prescribed-zeros",
+      "conclusion": "Respects is precisely the conjunction of prescribed zero entries in the two actual matrices. Entries outside the masks are unrestricted by this predicate.",
+      "definitions": "The source uses one-based row i and requires i>k+1−height. Lean uses r.val=i−1, yielding k+1−height≤r.val.",
+      "dependencies": "Definition 2.9 gives the bottom-segment test for a single matrix. Definition 2.11 applies it to the designated slice of each layer.",
+      "hypotheses": "The permissible heights are natural numbers bounded by the staircase, so the subtraction in each threshold agrees with ordinary subtraction.",
+      "nonvacuity": "The standard pair places its front one in row j and its back one in row j+1 using source indices. Both positions are outside every admissible mask.",
+      "quantifiers": "Each conjunct applies at every row and column of the corresponding face. The same column index selects its assigned mask height.",
+      "scope_and_credit": "The frozen predicate implements the original definition of respecting P. The later TrureTuring enumeration uses the same constraints on the ordered faces.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the coefficient determinant is the determinant of the two face columns. This gives the pencil equivalence in the size outside the positive k₁,k₂ specialization of Lemma 2.5.",
+      "clause": "nondegeneracy",
+      "conclusion": "The square boundary-format differential computes the integral hyperdeterminant up to sign. Its nonzero test agrees with full column rank of all the indicated pencils.",
+      "definitions": "For row (j,t) and column (s,r), the coefficient is the front entry at t=s plus the back entry at t=s+1. This represents multiplication by xM₁ᵀ+yM₂ᵀ from binary degree k−1 to degree k.",
+      "dependencies": "Lemma 2.5 on pp. 4–5 gives the closure criterion for k≥2. Berkesch Zamaere, Erman, Kummini and Sam identify the boundary determinant in Proposition 9.1. The fixed upstream result proves the evaluated polynomial and closure-rank equivalence for all k≥1.",
+      "hypotheses": "Both coefficient index sets have size k(k+1). The integral determinant is evaluated using the integer cast and the corresponding tensor entries in the given field.",
+      "nonvacuity": "For the standard shifted pair, a pencil combination with a≠0 has an invertible minor in the first k rows. If a=0 then b≠0 and the last k rows give an invertible minor.",
+      "quantifiers": "Every masked pair is tested individually, and the equivalent pencil condition covers every pair of coefficients in the algebraic closure with at least one nonzero.",
+      "scope_and_credit": "Koprowski and Lewis use Cayley's second hyperdeterminant. The integral determinant presentation uses the tensor-complex reference and the fixed TrureTuring coefficient convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the empty mask counts (q²−1)(q²−q) independent ordered columns. The maximal mask counts (q−1)(q²−q), with the front column confined to the first coordinate axis.",
+      "clause": "exact-product-count",
+      "conclusion": "Writing source column j as c+1 sends the two lengths to k+1−c−lam and k−c−mu. Multiplication of the two families can be interleaved by commutativity, keeping the common factor q^(k²)(q−1)^(2k).",
+      "definitions": "Nat.card counts the subtype of all actual face pairs passing both tests. The qBracket definition sums q^e for e in Finset.range n, and Fintype.card F supplies q.",
+      "dependencies": "Conjecture 3.1 supplies the exact product. Corollary 4.19 and §5.1 supply the weighted count, and the fixed TrureTuring result relates the actual carrier to the weighted sum and factors it.",
+      "hypotheses": "The front and back staircase inequalities keep the two q-integer lengths positive. The finite field has q≥2, so the factor (q−1) is positive.",
+      "nonvacuity": "The standard pair belongs to the counted subtype for all admissible masks. Each q-integer has constant term one, so the proposed right side is positive as well.",
+      "quantifiers": "The natural cardinality equality holds for every admissible k, finite field and ordered pair of masks. The right product includes each column exactly once.",
+      "scope_and_credit": "Koprowski and Lewis give the conjecture and its partial results. The later TrureTuring theorem proves the full equality of natural numbers as registered.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d2004cac432cbd3bf98b28cb51b321bf7005de44b881a9e5a307c6110eb3a05",
+  "repository": "lean4human/L4H-20261209-083932-819C-KoprowskiLewisMaskedHypermatrixCount",
+  "reviewer_operation": "site-review-9Ea-KrS8wPN3YkVtl_YXDidkOCZ9RJQUGgAGco8TTQc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 3.1, p. 9, counts actual ordered two-face tensors over every finite field, with all positive sizes and exactly the contained two-layer masks. The five clauses account for the domain, partitions, zeros, Cayley nondegeneracy and the full natural-cardinality equality. Definitions 2.9, 2.11 and 2.16 fix the mask indexing. Lemma 2.5 and the boundary-format coefficient determinant agree on the nonzero locus, with a direct determinant check at k=1. The source's two q-integer lengths translate by j=c+1 and appear with the unchanged prefactor. Section 5.1 poses the same general factorization using its count formula. The preprint credits the two authors for the conjecture and partial results, and the fixed TrureTuring theorem supplies the complete positive proof.",
+  "source_digest": "0ed07363a453b77f8d8e59f0107ad62f70ba83ce520ea70b75b19371d2e4b48c",
+  "target_id": "proposition"
+}
