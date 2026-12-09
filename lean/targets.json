@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-083932-819C-KoprowskiLewisMaskedHypermatrixCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathbb F_q$ be any finite field and let $k\\ge 1$. A $2\\times(k+1)\\times k$ hypermatrix is an ordered pair $(M_1,M_2)$ of $(k+1)\\times k$ matrices over $\\mathbb F_q$. In column $j$, require the bottom $\\lambda_j$ entries of $M_1$ and the bottom $\\mu_j$ entries of $M_2$ to be zero. Rows are numbered $1,\\ldots,k+1$ from top to bottom.\n\nCount the pairs satisfying these zero conditions whose Cayley’s second hyperdeterminant is nonzero. Equivalently, over $\\overline{\\mathbb F_q}$ every combination $aM_1+bM_2$ with $(a,b)\\ne(0,0)$ has column rank $k$. Show that the number of such pairs is\n$$\nq^{k^2}(q-1)^{2k}\n\\prod_{j=1}^{k}[k+2-j-\\lambda_j]_q\\,[k+1-j-\\mu_j]_q.\n$$\nHere $[n]_q=\\sum_{e=0}^{n-1}q^e$. Each ordered pair of matrices is counted individually.",
+          "title": "Koprowski–Lewis Conjecture 3.1 on counting nondegenerate hypermatrices with prescribed zeros",
+          "value": "Theorem 4.1 gives a polynomial with nonnegative integer coefficients for the normalized count. Its value at q = 1 counts hyperrook placements. The product formula determines the whole polynomial for every pair of admissible layers."
+        },
+        "zh": {
+          "statement": "设 $\\mathbb F_q$ 为任意有限域，$k\\ge 1$ 为整数。一个 $2\\times(k+1)\\times k$ 超矩阵是 $\\mathbb F_q$ 上两个 $(k+1)\\times k$ 矩阵组成的有序对 $(M_1,M_2)$。在第 $j$ 列，规定 $M_1$ 底部的 $\\lambda_j$ 个元素和 $M_2$ 底部的 $\\mu_j$ 个元素均为零。行按从上到下的顺序编号为 $1,\\ldots,k+1$。\n\n对满足上述零约束且 Cayley 第二超行列式非零的有序对计数。等价地，在代数闭包 $\\overline{\\mathbb F_q}$ 上，每个满足 $(a,b)\\ne(0,0)$ 的线性组合 $aM_1+bM_2$ 的列秩均为 $k$。证明这类有序对的数目为\n$$\nq^{k^2}(q-1)^{2k}\n\\prod_{j=1}^{k}[k+2-j-\\lambda_j]_q\\,[k+1-j-\\mu_j]_q.\n$$\n这里 $[n]_q=\\sum_{e=0}^{n-1}q^e$。逐一计入每个矩阵有序对。",
+          "title": "Koprowski–Lewis 猜想 3.1：给定零区的非退化超矩阵计数",
+          "value": "定理 4.1 说明，去除公共因子后的计数是一个系数为非负整数的多项式，它在 q = 1 时的值等于超车摆放数。乘积公式对每一组满足条件的两层零区确定了整个多项式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Brandon Koprowski",
+          "Joel Brewster Lewis"
+        ],
+        "locator": "arXiv:2602.22129v1, §3, Conjecture 3.1 (p. 9). Definitions 2.9 and 2.11 (pp. 6–7) give the zeros, and Definition 2.16 (p. 8) gives Δ. Section 5.1 (p. 28) records the general factorization question.",
+        "path": "README.md",
+        "prior_credit": "Brandon Koprowski and Joel Brewster Lewis state the conjecture, prove special cases in §3, and prove the polynomial enumeration and its relation to hyperrook placements in Theorem 4.1. TrureTuring contributors prove the full two-layer product formula in the cited fixed Lean declaration. The Lean target uses the integral boundary-format determinant described by Berkesch Zamaere, Erman, Kummini, and Sam.",
+        "revision": "61dc0facf6a7a03e0b149b5e58a62cf97cee7a0a",
+        "sha256": "0ed07363a453b77f8d8e59f0107ad62f70ba83ce520ea70b75b19371d2e4b48c"
+      },
+      "state": "preparing",
+      "target_digest": "cf93995de55e0d4f2dad00f7bb28d960351169c101fdb7563a89ed6e1257d2a5"
+    }
+  }
 }
