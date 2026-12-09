@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathbb F_q$ be any finite field and let $k\\ge 1$. A $2\\times(k+1)\\times k$ hypermatrix is an ordered pair $(M_1,M_2)$ of $(k+1)\\times k$ matrices over $\\mathbb F_q$.",
+      "id": "finite-field-and-faces",
+      "lean_fragment": "∀ (F : Type u) [Field F] [Fintype F]\n    (k : ℕ) (_hk : 1 ≤ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequences $(\\lambda_j)_{j=1}^k$ and $(\\mu_j)_{j=1}^k$ consist of nonnegative integers and are both weakly decreasing. For all $1\\le j\\le k$, assume $\\mu_j\\le\\lambda_j$, $\\lambda_j\\le k+1-j$, and $\\mu_j\\le k-j$.",
+      "id": "plane-partition-and-staircase",
+      "lean_fragment": "(lam mu : Fin k → ℕ)\n    (_hlam : Antitone lam) (_hmu : Antitone mu)\n    (_hml : ∀ j, mu j ≤ lam j)\n    (_hlbound : ∀ j, lam j ≤ k - j.val)\n    (_hmbound : ∀ j, mu j < k - j.val),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In column $j$, require the bottom $\\lambda_j$ entries of $M_1$ and the bottom $\\mu_j$ entries of $M_2$ to be zero. Rows are numbered $1,\\ldots,k+1$ from top to bottom.",
+      "id": "prescribed-zeros",
+      "lean_fragment": "(∀ r j, k + 1 - lam j ≤ r.val → T.1 r j = 0) ∧\n  (∀ r j, k + 1 - mu j ≤ r.val → T.2 r j = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count the pairs satisfying these zero conditions whose Cayley’s second hyperdeterminant is nonzero. Equivalently, over $\\overline{\\mathbb F_q}$ every combination $aM_1+bM_2$ with $(a,b)\\ne(0,0)$ has column rank $k$.",
+      "id": "nondegeneracy",
+      "lean_fragment": "MvPolynomial.eval₂ (Int.castRingHom F)\n        (fun v : KoprowskiLewis31.TensorVariable k =>\n          if v.1 = 0 then T.1 v.2.1 v.2.2 else T.2 v.2.1 v.2.2)\n        (KoprowskiLewis31.coefficientPolynomial k) ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the number of such pairs is\n$$\nq^{k^2}(q-1)^{2k}\n\\prod_{j=1}^{k}[k+2-j-\\lambda_j]_q\\,[k+1-j-\\mu_j]_q.\n$$\nHere $[n]_q=\\sum_{e=0}^{n-1}q^e$. Each ordered pair of matrices is counted individually.",
+      "id": "exact-product-count",
+      "lean_fragment": "(KoprowskiLewis31.coefficientPolynomial k) ≠ 0} =\n    Fintype.card F ^ (k * k) * (Fintype.card F - 1) ^ (2 * k) *\n      ∏ j : Fin k, KoprowskiLewis31.qBracket (Fintype.card F) (k + 1 - j.val - lam j) *\n        KoprowskiLewis31.qBracket (Fintype.card F) (k - j.val - mu j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-61dc0facf6a7a03e0b149b5e58a62cf97cee7a0a",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks for the exact product count of the nondegenerate ordered matrix pairs over each finite field and for every two-layer mask inside the staircase.",
+      "credit": "Brandon Koprowski and Joel Brewster Lewis state Conjecture 3.1 in arXiv:2602.22129v1 and prove special cases and polynomiality. TrureTuring provides the later full Lean proof at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "The conjecture refines Aitken’s unmasked hypermatrix enumeration by prescribing two nested, column-dependent zero regions.",
+      "statement": "Let $\\mathbb F_q$ be any finite field and let $k\\ge 1$. A $2\\times(k+1)\\times k$ hypermatrix is an ordered pair $(M_1,M_2)$ of $(k+1)\\times k$ matrices over $\\mathbb F_q$. In column $j$, require the bottom $\\lambda_j$ entries of $M_1$ and the bottom $\\mu_j$ entries of $M_2$ to be zero. Rows are numbered $1,\\ldots,k+1$ from top to bottom.\n\nCount the pairs satisfying these zero conditions whose Cayley’s second hyperdeterminant is nonzero. Equivalently, over $\\overline{\\mathbb F_q}$ every combination $aM_1+bM_2$ with $(a,b)\\ne(0,0)$ has column rank $k$. Show that the number of such pairs is\n$$\nq^{k^2}(q-1)^{2k}\n\\prod_{j=1}^{k}[k+2-j-\\lambda_j]_q\\,[k+1-j-\\mu_j]_q.\n$$\nHere $[n]_q=\\sum_{e=0}^{n-1}q^e$. Each ordered pair of matrices is counted individually.",
+      "title": "Koprowski–Lewis Conjecture 3.1 on counting nondegenerate hypermatrices with prescribed zeros"
+    },
+    "zh": {
+      "contribution": "登记命题要求对每个有限域、每个正整数尺寸及每个包含于阶梯形的两层零区，给出非退化矩阵有序对的准确乘积计数。",
+      "credit": "Brandon Koprowski 和 Joel Brewster Lewis 在 arXiv:2602.22129v1 提出猜想 3.1，证明了特例和多项式性。完整 Lean 证明见 TrureTuring 固定提交 837f9c718ae0607cf45876459311ba4677717d22。",
+      "motivation": "原猜想把 Aitken 无零区约束的超矩阵计数推广到两个逐列指定且逐层嵌套的零区。",
+      "statement": "设 $\\mathbb F_q$ 为任意有限域，$k\\ge 1$ 为整数。一个 $2\\times(k+1)\\times k$ 超矩阵是 $\\mathbb F_q$ 上两个 $(k+1)\\times k$ 矩阵组成的有序对 $(M_1,M_2)$。在第 $j$ 列，规定 $M_1$ 底部的 $\\lambda_j$ 个元素和 $M_2$ 底部的 $\\mu_j$ 个元素均为零。行按从上到下的顺序编号为 $1,\\ldots,k+1$。\n\n对满足上述零约束且 Cayley 第二超行列式非零的有序对计数。等价地，在代数闭包 $\\overline{\\mathbb F_q}$ 上，每个满足 $(a,b)\\ne(0,0)$ 的线性组合 $aM_1+bM_2$ 的列秩均为 $k$。证明这类有序对的数目为\n$$\nq^{k^2}(q-1)^{2k}\n\\prod_{j=1}^{k}[k+2-j-\\lambda_j]_q\\,[k+1-j-\\mu_j]_q.\n$$\n这里 $[n]_q=\\sum_{e=0}^{n-1}q^e$。逐一计入每个矩阵有序对。",
+      "title": "Koprowski–Lewis 猜想 3.1：给定零区的非退化超矩阵计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-083932-819C-KoprowskiLewisMaskedHypermatrixCount",
+  "review_scope": {
+    "boundary_cases": "For k=1 the determinant is the two-column determinant. The allowed masks are (lam₁,mu₁)=(0,0) and (1,0), for which direct independent-column counts give the registered values. Characteristic two preserves the nonzero determinant condition.",
+    "correspondence": {
+      "conclusion": "The natural cardinal of the masked nondegenerate tensor subtype equals the exact product of the common prefactor and both families of q-integers.",
+      "correspondence": "The change from one-based column j to zero-based c=j−1 gives front length k+1−c−lam and back length k−c−mu. The coefficient determinant is evaluated on all and only the entries of the same pair of matrices.",
+      "definitions": "Definitions 2.1, 2.6, 2.9 and 2.11 determine the ordered faces, decreasing layer heights, bottom zeros and layer containment. Nondegeneracy means Cayley's second hyperdeterminant is nonzero.",
+      "hypotheses": "The arbitrary finite field, positive size and both antitone masks are universal. Definition 2.16 gives the two columnwise staircase bounds obtained by setting (k₁,k₂)=(1,k−1).",
+      "reviewer": "site-review-9Ea-KrS8wPN3YkVtl_YXDidkOCZ9RJQUGgAGco8TTQc",
+      "scope": "This is the full Conjecture 3.1 and its equivalent weighted-factorization restatement. The intrinsic description of hyperrook placements in §5.3 has a separate proposition and publication record.",
+      "source_statement": "Conjecture 3.1 on p. 9 of arXiv:2602.22129v1 asserts the exact product for two-layer plane partitions inside the staircase. The introduction on p. 2 and §5.1 on p. 28 restate the same general count."
+    },
+    "dependencies": "The frozen target uses Mathlib matrices, determinants, integral multivariate polynomials and natural cardinalities. The coefficient map is the boundary-format tensor-complex differential of Proposition 9.1. The pinned upstream result proves the closure-rank equivalence as well as the complete masked count.",
+    "domains": "Lean quantifies over finite fields in universe u. The size k is a positive natural number and the mask heights and the counted cardinalities are natural numbers. The two matrices have k+1 rows and k columns.",
+    "nonvacuity": "The pair E of shifted identity slices respects the full staircase and every contained mask. Its pencil has a full-size triangular minor for each coefficient pair with at least one nonzero.",
+    "preparer": "site-publication-61dc0facf6a7a03e0b149b5e58a62cf97cee7a0a",
+    "reviewer": "site-review-9Ea-KrS8wPN3YkVtl_YXDidkOCZ9RJQUGgAGco8TTQc",
+    "source_sha256": "0ed07363a453b77f8d8e59f0107ad62f70ba83ce520ea70b75b19371d2e4b48c",
+    "target_digest": "cf93995de55e0d4f2dad00f7bb28d960351169c101fdb7563a89ed6e1257d2a5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Brandon Koprowski",
+      "Joel Brewster Lewis"
+    ],
+    "locator": "arXiv:2602.22129v1, §3, Conjecture 3.1 (p. 9). Definitions 2.9 and 2.11 (pp. 6–7) give the zeros, and Definition 2.16 (p. 8) gives Δ. Section 5.1 (p. 28) records the general factorization question.",
+    "path": "README.md",
+    "prior_credit": "Brandon Koprowski and Joel Brewster Lewis state the conjecture, prove special cases in §3, and prove the polynomial enumeration and its relation to hyperrook placements in Theorem 4.1. TrureTuring contributors prove the full two-layer product formula in the cited fixed Lean declaration. The Lean target uses the integral boundary-format determinant described by Berkesch Zamaere, Erman, Kummini, and Sam.",
+    "revision": "61dc0facf6a7a03e0b149b5e58a62cf97cee7a0a",
+    "sha256": "0ed07363a453b77f8d8e59f0107ad62f70ba83ce520ea70b75b19371d2e4b48c"
+  },
+  "source_digest": "0ed07363a453b77f8d8e59f0107ad62f70ba83ce520ea70b75b19371d2e4b48c",
+  "sources": {
+    "README.md": {
+      "sha256": "0ed07363a453b77f8d8e59f0107ad62f70ba83ce520ea70b75b19371d2e4b48c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MvPolynomial.Eval\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\nopen scoped BigOperators\n\nuniverse u\n\n/-- The ordered front and back faces of a hypermatrix. -/\nabbrev KoprowskiLewis31.Faces (F : Type*) (k : ℕ) :=\n  Matrix (Fin (k + 1)) (Fin k) F × Matrix (Fin (k + 1)) (Fin k) F\n\n/-- The bottom entries prescribed by the two layers of the plane partition vanish. -/\ndef KoprowskiLewis31.Respects {F : Type*} [Zero F] {k : ℕ}\n    (lam mu : Fin k → ℕ) (T : KoprowskiLewis31.Faces F k) : Prop :=\n  (∀ r j, k + 1 - lam j ≤ r.val → T.1 r j = 0) ∧\n  (∀ r j, k + 1 - mu j ≤ r.val → T.2 r j = 0)\n\ndef KoprowskiLewis31.qBracket (q n : ℕ) : ℕ :=\n  ∑ e ∈ Finset.range n, q ^ e\n\nabbrev KoprowskiLewis31.CoeffIndex (k : ℕ) := Fin k × Fin (k + 1)\n\n/-- Coefficients of multiplication by the transposed binary matrix pencil.\n    The row index is (output coordinate, exponent of y) and the column index\n    is (exponent of y, input coordinate). -/\ndef KoprowskiLewis31.coefficientMatrix {K : Type*} [Semiring K] {k : ℕ}\n    (front back : Matrix (Fin (k + 1)) (Fin k) K) :\n    Matrix (KoprowskiLewis31.CoeffIndex k) (KoprowskiLewis31.CoeffIndex k) K :=\n  fun row col =>\n    (if row.2.val = col.1.val then front col.2 row.1 else 0) +\n    (if row.2.val = col.1.val + 1 then back col.2 row.1 else 0)\n\nabbrev KoprowskiLewis31.TensorVariable (k : ℕ) := Fin 2 × Fin (k + 1) × Fin k\n\n/-- Integral coefficient determinant for the boundary-format hyperdeterminant.\n    The coefficient convention follows TrureTuring's MaskedFacesDefs. -/\nnoncomputable def KoprowskiLewis31.coefficientPolynomial (k : ℕ) :\n    MvPolynomial (KoprowskiLewis31.TensorVariable k) ℤ :=\n  (KoprowskiLewis31.coefficientMatrix\n    (fun r j => MvPolynomial.X (0, r, j))\n    (fun r j => MvPolynomial.X (1, r, j))).det\n\n/-- Koprowski–Lewis, arXiv:2602.22129v1, Conjecture 3.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type u) [Field F] [Fintype F]\n    (k : ℕ) (_hk : 1 ≤ k) (lam mu : Fin k → ℕ)\n    (_hlam : Antitone lam) (_hmu : Antitone mu)\n    (_hml : ∀ j, mu j ≤ lam j)\n    (_hlbound : ∀ j, lam j ≤ k - j.val)\n    (_hmbound : ∀ j, mu j < k - j.val),\n    Nat.card {T : KoprowskiLewis31.Faces F k // KoprowskiLewis31.Respects lam mu T ∧\n      MvPolynomial.eval₂ (Int.castRingHom F)\n        (fun v : KoprowskiLewis31.TensorVariable k =>\n          if v.1 = 0 then T.1 v.2.1 v.2.2 else T.2 v.2.1 v.2.2)\n        (KoprowskiLewis31.coefficientPolynomial k) ≠ 0} =\n    Fintype.card F ^ (k * k) * (Fintype.card F - 1) ^ (2 * k) *\n      ∏ j : Fin k, KoprowskiLewis31.qBracket (Fintype.card F) (k + 1 - j.val - lam j) *\n        KoprowskiLewis31.qBracket (Fintype.card F) (k - j.val - mu j)\n",
+    "state": "preparing",
+    "target_digest": "cf93995de55e0d4f2dad00f7bb28d960351169c101fdb7563a89ed6e1257d2a5"
+  },
+  "target_id": "proposition"
+}
